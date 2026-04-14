@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hey Karen 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #c3b1e8 0%, #9370db 45%, #7ec8e3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Falling hearts */
+    .hearts-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .heart {
+      position: absolute;
+      top: -60px;
+      animation: fall linear infinite;
+      opacity: 0;
+      user-select: none;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+      8%   { opacity: 0.9; }
+      92%  { opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(20deg); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255,255,255,0.93);
+      border-radius: 28px;
+      padding: 2rem 2rem 2.4rem;
+      box-shadow: 0 8px 48px rgba(147,112,219,0.3);
+      max-width: 440px;
+      width: 93%;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      border: 1.5px solid rgba(147,112,219,0.4);
+    }
+
+    /* Main dog circle */
+    #mainDog {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      border: 3px solid #9370db;
+      background: #ede7f6;
+      overflow: hidden;
+      margin: 0 auto 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      transition: border-color 0.3s;
+    }
+    #mainDog img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #mainDog.shake { animation: shake 0.55s ease; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0) rotate(0); }
+      20% { transform: translateX(-7px) rotate(-3deg); }
+      40% { transform: translateX(7px) rotate(3deg); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    #mainDog.sad1 { border-color: #b39ddb; }
+    #mainDog.sad2 { border-color: #7b57c4; }
+    #mainDog.sad3 { border-color: #4527a0; }
+
+    .dog-name {
+      font-size: 0.72rem;
+      color: #7b57c4;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    /* Upload slots */
+    .upload-hint {
+      font-size: 0.68rem;
+      color: #9370db;
+      margin-bottom: 0.55rem;
+      opacity: 0.85;
+    }
+    .dog-slots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .dog-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .slot-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px dashed #9370db;
+      background: #ede7f6;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: border-color 0.2s, border-style 0.2s;
+    }
+    .slot-circle:hover { border-color: #5e35b1; border-style: solid; }
+    .slot-circle.loaded { border-style: solid; border-color: #5e35b1; }
+    .slot-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .slot-label { font-size: 0.6rem; color: #7b57c4; font-weight: 700; text-align: center; line-height: 1.3; }
+    .slot-input { display: none; }
+
+    /* Question */
+    .question {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: #5e35b1;
+      margin: 0.5rem 0 1.5rem;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-yes {
+      background: #9370db;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 38px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(147,112,219,0.4);
+      transition: transform 0.15s, background 0.2s, padding 0.35s, font-size 0.35s;
+    }
+    .btn-yes:hover { background: #7b57c4; transform: scale(1.06); }
+    .btn-no {
+      background: white;
+      color: #9370db;
+      border: 2px solid #9370db;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: font-size 0.3s, padding 0.3s;
+    }
+    .btn-no.runaway {
+      position: fixed;
+      z-index: 999;
+      transition: left 0.13s ease, top 0.13s ease;
+    }
+
+    /* Success */
+    .success-msg {
+      color: #5e35b1;
+      font-size: 1.45rem;
+      font-weight: 900;
+      margin-top: 0.5rem;
+      line-height: 1.45;
+    }
+
+    /* Music */
+    .music-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      border: 2px solid #9370db;
+      border-radius: 50px;
+      padding: 9px 18px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #9370db;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 2px 12px rgba(147,112,219,0.2);
+      transition: background 0.2s, color 0.2s;
+    }
+    .music-btn:hover { background: #9370db; color: white; }
+
+    /* Confetti */
+    #confetti {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 998;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- ✏️ MUSIC: Upload your MP3 to GitHub and replace "your-song.mp3" with the filename -->
+<audio id="bgMusic" loop>
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+  <div id="mainDog">🐾</div>
+  <p class="dog-name">Achilles 🐶</p>
+
+  <p class="upload-hint">Tap a circle to upload Achilles' reaction photo/gif</p>
+  <div class="dog-slots">
+    <div class="dog-slot">
+      <div class="slot-circle" id="slot0" onclick="document.getElementById('inp0').click()">🐾</div>
+      <span class="slot-label">Happy<br>(start)</span>
+      <input type="file" accept="image/*" class="slot-input" id="inp0" onchange="loadSlot(0,this)"/>
+    </div>
+    <div class="dog-slot">
+      <div class="slot-circle" id="slot1" onclick="document.getElementById('inp1').click()">😟</div>
+      <span class="slot-label">Sad<br>(No #1)</span>
+      <input type="file" accept="image/*" class="slot-input" id="inp1" onchange="loadSlot(1,this)"/>
+    </div>
+    <div class="dog-slot">
+      <div class="slot-circle" id="slot2" onclick="document.getElementById('inp2').click()">😢</div>
+      <span class="slot-label">Sadder<br>(No #2)</span>
+      <input type="file" accept="image/*" class="slot-input" id="inp2" onchange="loadSlot(2,this)"/>
+    </div>
+    <div class="dog-slot">
+      <div class="slot-circle" id="slot3" onclick="document.getElementById('inp3').click()">😭</div>
+      <span class="slot-label">Crying<br>(No #3)</span>
+      <input type="file" accept="image/*" class="slot-input" id="inp3" onchange="loadSlot(3,this)"/>
+    </div>
+    <div class="dog-slot">
+      <div class="slot-circle" id="slot4" onclick="document.getElementById('inp4').click()">🎉</div>
+      <span class="slot-label">Excited<br>(Yes!)</span>
+      <input type="file" accept="image/*" class="slot-input" id="inp4" onchange="loadSlot(4,this)"/>
+    </div>
+  </div>
+
+  <p class="question" id="question">Hey Karen, will you go out with me next Thursday? 🥺</p>
+
+  <div class="btn-row" id="btnRow">
+    <button class="btn-yes" id="yesBtn" onclick="sayYes()">Yes! 💜</button>
+    <button class="btn-no"  id="noBtn"  onclick="sayNo()">No</button>
+  </div>
+
+</div>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+  <span id="musicIcon">▶</span><span id="musicLabel"> Play Music</span>
+</button>
+
+<canvas id="confetti"></canvas>
+
+<script>
+  /* Dog slots */
+  const dogImages = [null, null, null, null, null];
+  const sadClasses = ['', 'sad1', 'sad2', 'sad3', ''];
+  const mainDog = document.getElementById('mainDog');
+  const fallbackEmoji = ['🐾', '😟', '😢', '😭', '🎉'];
+
+  function loadSlot(idx, input) {
+    const file = input.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    dogImages[idx] = url;
+    const slot = document.getElementById('slot' + idx);
+    slot.innerHTML = `<img src="${url}" alt="Achilles"/>`;
+    slot.classList.add('loaded');
+    if (idx === 0) setDog(0);
+  }
+
+  function setDog(idx) {
+    mainDog.className = '';
+    if (sadClasses[idx]) mainDog.classList.add(sadClasses[idx]);
+    if (dogImages[idx]) {
+      mainDog.innerHTML = `<img src="${dogImages[idx]}" alt="Achilles"/>`;
+    } else {
+      mainDog.innerHTML = fallbackEmoji[idx];
+    }
+    if (idx >= 1 && idx <= 3) {
+      void mainDog.offsetWidth;
+      mainDog.classList.add('shake');
+      mainDog.addEventListener('animationend', () => mainDog.classList.remove('shake'), { once: true });
+    }
+  }
+
+  /* No messages */
+  const noMessages = [
+    "Are you sure baby? 🥺",
+    "Please beautiful 💜",
+    "Please baby, you're going to make me cry 😭",
+  ];
+
+  let noCount = 0;
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn  = document.getElementById('noBtn');
+  const questionEl = document.getElementById('question');
+
+  function sayYes() {
+    if (noBtn.classList.contains('runaway')) noBtn.style.display = 'none';
+    else noBtn.style.display = 'none';
+    setDog(4);
+    questionEl.textContent = "I knew you were going to say yes baby!! 😉💜";
+    document.getElementById('btnRow').innerHTML = '<p class="success-msg">It\'s a date! 🥂✨</p>';
+    launchConfetti();
+  }
+
+  function sayNo() {
+    if (noCount >= 3) return;
+    noCount++;
+    setDog(noCount);
+
+    /* Yes grows bigger */
+    yesBtn.style.padding  = `${14 + noCount * 9}px ${38 + noCount * 14}px`;
+    yesBtn.style.fontSize = `${1.15 + noCount * 0.27}rem`;
+
+    /* No shrinks */
+    noBtn.style.fontSize = `${Math.max(0.52, 1 - noCount * 0.18)}rem`;
+    noBtn.style.padding  = `${Math.max(4, 12 - noCount * 3)}px ${Math.max(8, 28 - noCount * 7)}px`;
+
+    questionEl.textContent = noMessages[noCount - 1];
+    if (noCount === 3) setTimeout(makeRunaway, 200);
+  }
+
+  function makeRunaway() {
+    const rect = noBtn.getBoundingClientRect();
+    noBtn.classList.add('runaway');
+    noBtn.style.left = rect.left + 'px';
+    noBtn.style.top  = rect.top  + 'px';
+    document.body.appendChild(noBtn);
+    noBtn.addEventListener('mousemove',  dodge);
+    noBtn.addEventListener('touchstart', dodge, { passive: true });
+  }
+
+  function dodge() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const bw = noBtn.offsetWidth,  bh = noBtn.offsetHeight;
+    noBtn.style.left = (Math.random() * (vw - bw - 24) + 12) + 'px';
+    noBtn.style.top  = (Math.random() * (vh - bh - 24) + 12) + 'px';
+  }
+
+  /* Music */
+  const audio = document.getElementById('bgMusic');
+  let playing = false;
+  function toggleMusic() {
+    if (playing) {
+      audio.pause();
+      document.getElementById('musicIcon').textContent = '▶';
+      document.getElementById('musicLabel').textContent = ' Play Music';
+      playing = false;
+    } else {
+      audio.play().then(() => {
+        document.getElementById('musicIcon').textContent = '⏸';
+        document.getElementById('musicLabel').textContent = ' Pause Music';
+        playing = true;
+      }).catch(() => {
+        alert('Music setup:\n\n1. Upload your MP3 file to your GitHub repo\n2. In index.html find: src="your-song.mp3"\n3. Replace with your exact filename\n   e.g. src="eso-y-mas.mp3"');
+      });
+    }
+  }
+
+  /* Falling hearts */
+  const bg = document.getElementById('heartsBg');
+  const symbols = ['💜','🩵','💙','🌸','✨','💫','🫶','💕','🌷','⭐'];
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left               = (Math.random() * 97) + '%';
+    el.style.fontSize           = (13 + Math.random() * 17) + 'px';
+    el.style.animationDuration  = (5 + Math.random() * 9) + 's';
+    el.style.animationDelay     = (Math.random() * 12) + 's';
+    bg.appendChild(el);
+  }
+
+  /* Confetti */
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+    const colors = ['#9370db','#b39ddb','#7ec8e3','#ce93d8','#ffffff','#7b57c4','#c3b1e8'];
+    const pieces = Array.from({ length: 160 }, () => ({
+      x: Math.random() * canvas.width, y: -20,
+      r: Math.random() * 8 + 4,
+      d: Math.random() * 40 + 10,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tiltAngle: 0, tiltSpeed: Math.random() * 0.1 + 0.05
+    }));
+    let angle = 0;
+    (function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      angle += 0.01;
+      pieces.forEach(p => {
+        p.tiltAngle += p.tiltSpeed;
+        p.y += (Math.cos(angle + p.d) + 2.2) * 1.5;
+        p.x += Math.sin(angle) * 1.5;
+        const tilt = Math.sin(p.tiltAngle) * 12;
+        ctx.beginPath();
+        ctx.lineWidth = p.r / 2;
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + tilt + p.r / 4, p.y);
+        ctx.lineTo(p.x + tilt, p.y + tilt + p.r / 4);
+        ctx.stroke();
+        if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
+      });
+      requestAnimationFrame(draw);
+    })();
+  }
+</script>
+</body>
+</html>
